@@ -89,7 +89,20 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+        Set<Integer> evens = new HashSet<>();
+        if (root == null) return 0;
+        evenHelper(root.left, evens);
+        if(root.data % 2 == 0) evens.add(root.data);
+        evenHelper(root.right, evens);
+
+        return evens.size();
+    }
+
+    private static void evenHelper(TreeNode node, Set<Integer> evens){
+        if(node == null) return;
+        evenHelper(node.left, evens);
+        if(node.data % 2 == 0) evens.add(node.data);
+        evenHelper(node.right, evens);
     }
 
     /**
