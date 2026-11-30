@@ -32,8 +32,6 @@ public class Practice {
         allSetHelper(node.left, allSet);
         allSet.add(node.data);
         allSetHelper(node.right, allSet);
-
-
     }
 
     /**
@@ -56,7 +54,19 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+        Set<Integer> oneSet = new HashSet<>();
+        if(root == null) return oneSet;
+        oneSetHelper(root.left, oneSet);
+        if ((root.left == null && root.right != null) || (root.left != null && root.right == null))oneSet.add(root.data);
+        oneSetHelper(root.right, oneSet);
+        return oneSet;
+    }
+
+    private static void oneSetHelper(TreeNode node, Set<Integer> oneSet){
+        if(node == null) return;
+        oneSetHelper(node.left, oneSet);
+        if ((node.left == null && node.right != null) || (node.left != null && node.right == null)) oneSet.add(node.data);
+        oneSetHelper(node.right, oneSet);
     }
 
     /**
